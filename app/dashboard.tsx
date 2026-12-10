@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, ChevronRight, CircleAlert, Database, History, Layers3, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, CircleAlert, Database, History, Layers3, LoaderCircle, Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import type { DemoState, RunMode, Scenario } from "../lib/types";
 import TraceInspector from "./trace-inspector";
@@ -141,7 +141,7 @@ export default function Dashboard({ initialState }: { initialState: DemoState })
           <span className="top-label">Support operations</span>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className="frame">
+      <main id="main" tabIndex={-1} className="frame" aria-busy={Boolean(busy)}>
         <div className="intro">
           <div>
             <h1>Shift handoff</h1>
@@ -153,8 +153,14 @@ export default function Dashboard({ initialState }: { initialState: DemoState })
               <option value="standard">Standard handoff</option>
               <option value="missing-context">Missing context</option>
             </select>
-            <button type="button" className="button secondary" onClick={reset} disabled={Boolean(busy) || (!baseline && !shared)}><RotateCcw size={16} aria-hidden="true" /> Reset</button>
-            <button type="button" className="button primary" onClick={run} disabled={Boolean(busy)}><Play size={16} aria-hidden="true" /> Run comparison</button>
+            <button type="button" className="button secondary" onClick={reset} disabled={Boolean(busy) || (!baseline && !shared)} aria-busy={busy === "Resetting…"}>
+              {busy === "Resetting…" ? <LoaderCircle className="spinner" size={16} aria-hidden="true" /> : <RotateCcw size={16} aria-hidden="true" />}
+              {busy === "Resetting…" ? "Resetting…" : "Reset"}
+            </button>
+            <button type="button" className="button primary" onClick={run} disabled={Boolean(busy)} aria-busy={busy === "Running comparison…"}>
+              {busy === "Running comparison…" ? <LoaderCircle className="spinner" size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+              {busy === "Running comparison…" ? "Running…" : "Run comparison"}
+            </button>
           </div>
         </div>
 
@@ -172,10 +178,21 @@ export default function Dashboard({ initialState }: { initialState: DemoState })
           <div><span>Audit</span><strong>Exact resolution check</strong></div>
         </div>
 
-        <div className="feedback">
-          <p role="status">{busy || status}</p>
-          {error && <p role="alert"><CircleAlert size={16} aria-hidden="true" /> {error}</p>}
-        </div>
+        {busy ? (
+          <div className="run-progress" role="status" aria-live="polite">
+            <LoaderCircle className="spinner" size={20} aria-hidden="true" />
+            <div>
+              <strong>{busy}</strong>
+              <span>Writing handoffs, searching shared memory, resolving repeat tickets…</span>
+              <div className="progress-track" aria-hidden="true"><div className="progress-bar" /></div>
+            </div>
+          </div>
+        ) : (
+          <div className="feedback">
+            <p role="status">{status}</p>
+            {error && <p role="alert"><CircleAlert size={16} aria-hidden="true" /> {error}</p>}
+          </div>
+        )}
 
         <Summary baseline={baseline} shared={shared} />
 
