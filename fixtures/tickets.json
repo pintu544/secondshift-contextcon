@@ -1,0 +1,132 @@
+[
+  {
+    "id": "SS-001",
+    "title": "SSO loop after certificate rotation",
+    "body": "A workspace owner renewed the identity-provider certificate during scheduled maintenance. The callback was accepted, but it sent every browser back to the sign-in page. Private windows and a confirmed workspace hostname reproduced the same loop. Diagnostic code: AUTH-412.",
+    "expectedResolution": "Refresh the identity provider metadata, then retry sign-in from a private window."
+  },
+  {
+    "id": "SS-002",
+    "title": "Renewal invoice still marked unpaid",
+    "body": "Finance reported a subscription invoice as unpaid after a successful bank transfer. The ledger listed a cleared transfer with the invoice identifier in its reference, while the billing panel had not refreshed. Diagnostic code: PAY-219.",
+    "expectedResolution": "Reconcile the cleared payment against the invoice, then refresh the billing status."
+  },
+  {
+    "id": "SS-003",
+    "title": "CSV exporter skips archived rows",
+    "body": "The analytics team exported its quarterly activity dataset and found the totals did not match the dashboard. Closed records appeared in the totals. Two exports from the same saved view excluded archived entries. Diagnostic code: EXP-308.",
+    "expectedResolution": "Enable Include archived in the export settings and generate the CSV again."
+  },
+  {
+    "id": "SS-004",
+    "title": "Webhook requests fail signature checks",
+    "body": "Delivery logs showed a sudden increase in signature mismatches after a destination secret change. The new secret was saved on the sender. The receiving worker had not been redeployed since the previous release. Diagnostic code: WEB-503.",
+    "expectedResolution": "Update the receiver with the current signing secret, then replay failed webhook deliveries."
+  },
+  {
+    "id": "SS-005",
+    "title": "Bulk import repeatedly rate limited",
+    "body": "A data migration ran several parallel workers and retried all rejected requests immediately. A capture showed the Retry-After header on every rejection. Imports of an individual item succeeded. Diagnostic code: API-429.",
+    "expectedResolution": "Honor Retry-After and reduce concurrent import requests before retrying."
+  },
+  {
+    "id": "SS-006",
+    "title": "Approver cannot open the review queue",
+    "body": "The team moved an approver into a new workspace and confirmed access to general projects. The affected person could see submitted items by direct URL but lacked the approval queue in the sidebar. Diagnostic code: ROL-403.",
+    "expectedResolution": "Assign the Workspace Approver role in the affected workspace and reload the queue."
+  },
+  {
+    "id": "SS-007",
+    "title": "Invitation mail blocked by mail gateway",
+    "body": "The workspace invitation stayed pending, although delivery records showed the recipient gateway accepted the message. The recipient confirmed the message was quarantined by a sender policy on their mail service. Diagnostic code: EML-221.",
+    "expectedResolution": "Allowlist the invitation sender at the mail gateway, then resend the pending invite."
+  },
+  {
+    "id": "SS-008",
+    "title": "Connector sync stopped after password reset",
+    "body": "The connection UI reported a failed scheduled pull the morning after a service-owner credential change. Its last checkpoint was available, but the attempt failed during provider authorization before reading records. Diagnostic code: SYNC-207.",
+    "expectedResolution": "Reauthorize the connector and resume sync from the last successful checkpoint."
+  },
+  {
+    "id": "SS-009",
+    "title": "Custom domain remains pending",
+    "body": "A workspace added its customer-facing subdomain and waited through the published verification interval. The verification record was visible at the root domain instead of the exact hostname shown in the setup panel. Diagnostic code: DOM-114.",
+    "expectedResolution": "Publish the verification TXT record at the requested hostname, then run verification again."
+  },
+  {
+    "id": "SS-010",
+    "title": "Digest email arrives at the wrong hour",
+    "body": "A team changed its workspace time zone. The weekly digest still arrived on the old schedule even after the new workspace setting was applied. The affected account had an explicit digest time zone override. Diagnostic code: NOT-301.",
+    "expectedResolution": "Clear the personal digest time zone override and save the delivery schedule again."
+  },
+  {
+    "id": "SS-101",
+    "title": "Login keeps returning to sign-in",
+    "body": "A second workspace rotated its IdP signing certificate before the morning shift. Every SSO attempt loops after the callback. Diagnostic code: AUTH-412.",
+    "expectedResolution": "Refresh the identity provider metadata, then retry sign-in from a private window.",
+    "repeatOf": "SS-001"
+  },
+  {
+    "id": "SS-102",
+    "title": "Paid renewal still shows a balance",
+    "body": "An account administrator supplied a cleared payment reference, but the renewal invoice still shows the full amount due. Diagnostic code: PAY-219.",
+    "expectedResolution": "Reconcile the cleared payment against the invoice, then refresh the billing status.",
+    "repeatOf": "SS-002"
+  },
+  {
+    "id": "SS-103",
+    "title": "Export is missing closed records",
+    "body": "The export from a second workspace excludes archived activity that is present in the report total. Diagnostic code: EXP-308.",
+    "expectedResolution": "Enable Include archived in the export settings and generate the CSV again.",
+    "repeatOf": "SS-003"
+  },
+  {
+    "id": "SS-104",
+    "title": "Webhook payloads rejected after secret change",
+    "body": "A new destination rejects signed events after rotation. Its receiver was last deployed before the sender secret changed. Diagnostic code: WEB-503.",
+    "expectedResolution": "Update the receiver with the current signing secret, then replay failed webhook deliveries.",
+    "repeatOf": "SS-004"
+  },
+  {
+    "id": "SS-105",
+    "title": "Migration clients hit throttling",
+    "body": "Batch requests retry the moment they receive 429 responses, and the queue never clears. Diagnostic code: API-429.",
+    "expectedResolution": "Honor Retry-After and reduce concurrent import requests before retrying.",
+    "repeatOf": "SS-005"
+  },
+  {
+    "id": "SS-106",
+    "title": "Review inbox disappeared for new approver",
+    "body": "A teammate can open a submitted request by link but cannot access the review queue after a workspace transfer. Diagnostic code: ROL-403.",
+    "expectedResolution": "Assign the Workspace Approver role in the affected workspace and reload the queue.",
+    "repeatOf": "SS-006"
+  },
+  {
+    "id": "SS-107",
+    "title": "Invite never appears in inbox",
+    "body": "Three invitations to a new domain are pending. The recipient found a sender-policy quarantine on their mail gateway. Diagnostic code: EML-221.",
+    "expectedResolution": "Allowlist the invitation sender at the mail gateway, then resend the pending invite.",
+    "repeatOf": "SS-007"
+  },
+  {
+    "id": "SS-108",
+    "title": "Integration stopped pulling new records",
+    "body": "After a password change, the next scheduled pull fails provider authorization and leaves its previous checkpoint intact. Diagnostic code: SYNC-207.",
+    "expectedResolution": "Reauthorize the connector and resume sync from the last successful checkpoint.",
+    "repeatOf": "SS-008"
+  },
+  {
+    "id": "SS-109",
+    "title": "DNS record exists but verification fails",
+    "body": "The TXT record can be queried at the domain apex. The setup panel asks for a different verification hostname. Diagnostic code: DOM-114.",
+    "expectedResolution": "Publish the verification TXT record at the requested hostname, then run verification again.",
+    "repeatOf": "SS-009"
+  },
+  {
+    "id": "SS-110",
+    "title": "Digest ignores the workspace time zone",
+    "body": "The digest runs at the former local time after a workspace move. The account still has a personal scheduling override. Diagnostic code: NOT-301.",
+    "expectedResolution": "Clear the personal digest time zone override and save the delivery schedule again.",
+    "repeatOf": "SS-010"
+  }
+]

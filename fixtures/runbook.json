@@ -1,0 +1,12 @@
+{
+  "AUTH-412": "Refresh the identity provider metadata, then retry sign-in from a private window.",
+  "PAY-219": "Reconcile the cleared payment against the invoice, then refresh the billing status.",
+  "EXP-308": "Enable Include archived in the export settings and generate the CSV again.",
+  "WEB-503": "Update the receiver with the current signing secret, then replay failed webhook deliveries.",
+  "API-429": "Honor Retry-After and reduce concurrent import requests before retrying.",
+  "ROL-403": "Assign the Workspace Approver role in the affected workspace and reload the queue.",
+  "EML-221": "Allowlist the invitation sender at the mail gateway, then resend the pending invite.",
+  "SYNC-207": "Reauthorize the connector and resume sync from the last successful checkpoint.",
+  "DOM-114": "Publish the verification TXT record at the requested hostname, then run verification again.",
+  "NOT-301": "Clear the personal digest time zone override and save the delivery schedule again."
+}

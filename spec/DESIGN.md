@@ -1,0 +1,7 @@
+# DESIGN — SecondShift
+Architecture: Next.js TS app. UI dashboard → API routes → agent engine (triage/resolver/auditor) → ContextStore adapter → Meko MCP HTTP (https://mcp.mekodata.ai/mcp, Bearer MEKO_API_KEY) or labelled in-memory fallback. Fixture tickets in fixtures/tickets.json.
+Data model: Ticket{id,title,body,expectedResolution,repeatOf?}; Memory{id,ticketId,text,source}; Trace{id,ticketId,steps[],retrievedIds[],tokensEstimate,latencyMs,mode}; Artifact{id,ticketId,resolution}.
+API: `GET /api/state`, `POST /api/run`, `POST /api/reset`, and `GET /api/trace/:id`. The run request accepts `baseline`, `shared`, or `compare` as `mode`. The dashboard uses `compare` to publish both results together. The optional `missing-context` scenario withholds one shared handoff.
+Key decisions: deterministic resolver (keyword/expected match) for reproducible metrics, LLM optional later; chars/4 token estimator labelled; adapter isolates unverified Meko tool shapes — real calls attempted only with key, errors surfaced.
+The dashboard uses a compact comparison table, an explicit context-store banner, and a ticket queue beside its trace. The queue and detail layout follows the support workflow described in the Jira Service Management research. [Research](research.md)
+Risks: Meko key absent (fallback+blocker report); MCP tool schema drift (adapter + docs check at integration); metric credibility (same fixture, correctness gate).

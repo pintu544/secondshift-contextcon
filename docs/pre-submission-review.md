@@ -1,0 +1,4 @@
+# Pre-submission review — 10 Dec 2026
+Projected score vs rubric: Meko use 30 → ~21 (real memory write/search + trace, but knowledge/conversation/artifact partly in-process); Impact 25 → ~16; Technical 20 → ~15 (tests 10/10, build, live deploy); Innovation 15 → ~9; Presentation 10 → ~7. **Total ~68/100.** Top-100 $100 realistic (8/10), cash top-5 harder (6.5/10), ~2.2K registrations.
+Clarity: numbers labelled estimates, fallback labelled, synthetic fixture stated. Risks: Azure F1 cold start during judging; live compare run on Azure not re-verified after deploy (state endpoint shows configuredMode meko; POST approval timed out in this session); demo video is slides+voiceover, not screen capture of a live run — Pintu may prefer recording the real run before filing.
+Not filed. Pintu reviews first.
