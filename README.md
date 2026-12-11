@@ -2,6 +2,10 @@
 
 SecondShift replays a synthetic support shift. Triage classifies each repeat ticket, a fresh Resolver uses either full prior history or a shared handoff, and the Auditor records what evidence drove the result.
 
+**Live:** https://secondshift-contextcon.azurewebsites.net · **Repo:** https://github.com/pintu544/secondshift-contextcon
+
+**Judge in 60 seconds:** open the live site → **Run comparison** (real Meko backend, ~13 s) → both modes 10/10 correct, 11,098 vs 1,156 estimated input tokens (~90% fewer) → click any ticket to see the cited Meko memory ID and audit trace → switch scenario to **Missing context** and re-run: shared drops to 9/10, SS-110 stays unresolved — no invented fix.
+
 ## Run locally
 
 Requires Node.js 20.9 or later and npm.

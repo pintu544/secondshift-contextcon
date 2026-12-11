@@ -175,7 +175,10 @@ export default function Dashboard({ initialState }: { initialState: DemoState })
         <div className={`mode-banner ${live ? "live" : ""}`}>
           <Database size={18} aria-hidden="true" />
           <strong>{live ? "Live Meko" : configured && !shared ? "Meko configured" : "In-memory fallback"}</strong>
-          <span>{shared?.notice ?? (live ? "Shared mode queried Meko MCP." : configured && !shared ? "Connection will be checked on the first shared run." : "Synthetic handoffs are stored in this server process.")}</span>
+          <span>{shared?.notice ?? (live ? "Shared mode queried Meko MCP — backend: meko, no fallback." : configured && !shared ? "Connection will be checked on the first shared run." : "Synthetic handoffs are stored in this server process — not Meko.")}</span>
+          <span className="meko-flow" aria-label="Meko memory flow">
+            <code>memory_add</code> handoffs <ArrowRight size={13} aria-hidden="true" /> <code>memory_search</code> retrieval <ArrowRight size={13} aria-hidden="true" /> cited memory IDs in trace
+          </span>
         </div>
 
         <div className="workflow">

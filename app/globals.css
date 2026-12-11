@@ -47,6 +47,9 @@ h1 { font-size: clamp(2.35rem, 5vw, 3.6rem); line-height: 1.05; font-weight: 700
 .mode-banner { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; padding: .75rem 1rem; background: #f9f0d9; color: #65420e; border: 1px solid #efdfb7; border-radius: .55rem; font-size: .875rem; }
 .mode-banner.live { background: var(--teal-pale); color: var(--teal); border-color: #d1e4d9; }
 .mode-banner span { overflow-wrap: anywhere; }
+.meko-flow { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .3rem; margin-left: auto; font-size: .78rem; opacity: .9; }
+.meko-flow code { font-family: ui-monospace, monospace; background: rgb(0 0 0 / .06); padding: .1rem .35rem; border-radius: .3rem; }
+@media (max-width: 860px) { .meko-flow { margin-left: 0; } }
 .workflow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: clamp(.6rem, 2vw, 2rem); padding: .85rem 1rem; margin-top: .8rem; border-block: 1px solid var(--line); color: var(--muted); }
 .workflow div { display: grid; gap: .15rem; min-width: 0; }
 .workflow span { font-size: .78rem; }

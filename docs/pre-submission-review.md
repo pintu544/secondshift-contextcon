@@ -4,3 +4,5 @@ Clarity: numbers labelled estimates, fallback labelled, synthetic fixture stated
 Not filed. Pintu reviews first.
 
 Update 11 Dec 2026: live Run click verified on Azure (mobile 390px + desktop, 0 overflow, 0 console errors, trace loads); real Meko backend, 10/10 both modes, 11,098 vs 1,156 estimated tokens, ~706 ms mean shared latency, full run ~13 s. Missing-context live: shared 9/10, SS-110 unresolved, no invented fix. Handoff publishes now concurrent (search sequential, latency metric unchanged), client run timeout 90 s, Azure Always On enabled on the Basic plan to cut cold starts. Tests 11/11, typecheck + build pass, redeployed and re-verified.
+
+Update 12 Dec 2026: stale "not filed / live run not re-verified / cold start" risks above are resolved by the 11 Dec verification (Always On on, live Run verified). Remaining honest caveats: demo video is slides+voiceover, not a live-run screen capture; token numbers are chars/4 estimates; fixture is synthetic. Meko flow strip added to the mode banner (memory_add → memory_search → cited IDs); needs redeploy to appear on the live site.
