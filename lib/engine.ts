@@ -51,10 +51,11 @@ export async function execute(
     })))
     : "";
   if (store) {
-    for (const { memory } of history) {
-      if (scenario === "missing-context" && memory.ticketId === withheldTicketId) continue;
-      await store.publish(memory);
-    }
+    // Publish handoffs concurrently; searches below stay sequential so the
+    // per-ticket latency metric measures one retrieval, not queueing.
+    await Promise.all(history
+      .filter(({ memory }) => !(scenario === "missing-context" && memory.ticketId === withheldTicketId))
+      .map(({ memory }) => store.publish(memory)));
   }
 
   const traces = history.map(({ ticket, memory }) => recordTrace(ticket, runContext, 1, memory.issue, {

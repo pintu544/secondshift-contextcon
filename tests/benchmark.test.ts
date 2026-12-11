@@ -109,3 +109,27 @@ test("reachable Meko with empty results remains Meko and leaves tickets unresolv
   assert.equal(run.correct, 0);
   assert.equal(run.outcomes.every(({ status }) => status === "missing-context"), true);
 });
+
+test("handoffs publish concurrently and all land before the first search", async () => {
+  let inFlight = 0;
+  let maxInFlight = 0;
+  let published = 0;
+  let publishedAtFirstSearch = -1;
+  const store = {
+    mode: "meko" as const,
+    async publish() {
+      maxInFlight = Math.max(maxInFlight, ++inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      inFlight--;
+      published++;
+    },
+    async search() {
+      if (publishedAtFirstSearch < 0) publishedAtFirstSearch = published;
+      return [];
+    },
+  };
+  await execute("concurrent", "shared", "standard", store);
+  assert.equal(published, 10);
+  assert.ok(maxInFlight > 1, `expected concurrent publishes, saw max ${maxInFlight}`);
+  assert.equal(publishedAtFirstSearch, 10);
+});

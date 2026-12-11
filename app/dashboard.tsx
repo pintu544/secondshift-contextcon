@@ -12,6 +12,14 @@ async function post<T>(path: string, body?: object): Promise<T> {
     method: "POST",
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(body) : undefined,
+    // A cold host plus twenty Meko calls can take a while; fail visibly
+    // instead of spinning forever.
+    signal: AbortSignal.timeout(90_000),
+  }).catch((cause: unknown) => {
+    if (cause instanceof Error && cause.name === "TimeoutError") {
+      throw new Error("The run timed out after 90 seconds. Check the connection and try again.");
+    }
+    throw cause;
   });
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error ?? "The request failed.");

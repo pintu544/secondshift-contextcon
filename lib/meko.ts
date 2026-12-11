@@ -17,7 +17,7 @@ export class MekoContextStore implements ContextStore {
   private readonly client = new Client({ name: agent, version: "0.1.0" });
   private readonly transport: StreamableHTTPClientTransport;
   private readonly allowed: Map<string, Omit<Memory, "id">> = new Map();
-  private connected = false;
+  private connecting: Promise<void> | null = null;
 
   constructor(
     apiKey: string,
@@ -40,10 +40,9 @@ export class MekoContextStore implements ContextStore {
   }
 
   private async call(name: string, args: Record<string, unknown>) {
-    if (!this.connected) {
-      await this.client.connect(this.transport);
-      this.connected = true;
-    }
+    // Memoize the handshake so concurrent publishes share one session.
+    this.connecting ??= this.client.connect(this.transport);
+    await this.connecting;
     const result = await this.client.callTool(
       {
         name,
